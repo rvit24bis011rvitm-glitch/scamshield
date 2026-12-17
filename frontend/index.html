@@ -1,0 +1,53 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ScamShield India</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="chat-card">
+      <header class="header">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">🛡️</div>
+          <div class="brand-copy">
+            <h1>ScamShield India</h1>
+            <p class="subtitle">Calm, practical help for UPI scams, suspicious messages, and fake banking offers</p>
+          </div>
+        </div>
+        <button id="new-chat-btn" class="btn btn-secondary" type="button" title="Start a new chat">New chat</button>
+      </header>
+
+      <div class="notice" role="note">
+        <div class="notice-row">
+          <span class="notice-label notice-label-privacy">Privacy</span>
+          <p>Messages are sent to OpenAI to generate replies. Don’t share names, UPI PIN, OTP, passwords, card/bank numbers, or other secrets. Personal details are masked before logging/sending where possible.</p>
+        </div>
+        <div class="notice-row notice-row-emergency">
+          <span class="notice-label notice-label-emergency">Emergency</span>
+          <p>If money is lost: call <strong>1930</strong> and report at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>.</p>
+        </div>
+      </div>
+
+      <main id="chat" class="chat" aria-live="polite" aria-label="Chat messages"></main>
+
+      <div id="status" class="status" aria-live="polite"></div>
+
+      <form id="chat-form" class="composer" autocomplete="off">
+        <label class="sr-only" for="message-input">Your message</label>
+        <textarea id="message-input" rows="2" maxlength="4000" placeholder="Paste a suspicious message or ask about a UPI scam..." required></textarea>
+        <button id="send-btn" class="btn btn-primary" type="submit">Send</button>
+      </form>
+
+      <footer class="footer">
+        <span>Can help with UPI scams, suspicious messages/links/calls, fake UPI/banking offers, and reporting.</span>
+        <span class="footer-muted">Not a verification authority.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
