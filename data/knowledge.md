@@ -1,57 +1,41 @@
 ﻿# ScamShield India Knowledge Base
 
-> STATUS: SKELETON (TODO). Fill with verified facts from official sources only.
-> Do NOT invent facts. Add citations/links under Sources.
-> This file is loaded at runtime by the backend — edits here must work without code changes.
-
 ## 1. What this bot covers (scope)
-- TODO: Short definition of in-scope topics (UPI fraud, payment scams, suspicious messages/links/calls,
-  fake news or offers about UPI and banking, and how to report them).
+- Covers UPI payment safety, collect/QR request scams, phishing links or fake support numbers, screen-sharing/remote-access risks, impersonation or fake offers/news around UPI and banking, and official cybercrime reporting steps in India.
+- Does not verify live URLs, phone numbers, bank accounts, or breaking news in real time; directs users to official channels and safety checks.
 
 ## 2. Common UPI / payment scams
-<!-- TODO: Add 2-3+ pages worth of verified content across sections. -->
-- TODO: Fake "receive money"/collect-request scam (social-engineering to make user approve/enter PIN).
-- TODO: Phishing links / fake customer-care numbers / fake apps.
-- TODO: Screen-sharing / remote-access scams.
-- TODO: KYC/blocked-account impersonation (bank/NPCI/RBI impersonation).
-- TODO: QR-code scams, refund/cashback/lottery/job/loan-offer scams.
-- TODO: Fake news/offers claiming UPI rule changes, charges, prizes (how to treat cautiously).
+- Fake "receive money" / collect-request scams: Scammers send a collect request or claim you must approve or enter your UPI PIN to receive a refund, cashback, or prize, when approving actually authorizes sending money.
+- QR-code scams: Scanning a QR code or entering a UPI PIN authorizes a payment rather than receiving money; scammers also present QR codes or collect prompts as a way to "claim" funds.
+- Phishing links and fake customer care: Fraudsters send lookalike links, fake KYC/account-block alerts, or fake helpline numbers on search results or social media to steal credentials or trigger transfers.
+- Screen-sharing and remote-access scams: Callers ask victims to install remote-access or screen-mirroring apps to "fix" an issue, allowing them to view screens, PINs, or OTPs.
+- Impersonation and fake offers/news: Scammers pose as bank officials, police/authorities, or offer unrealistic refunds, jobs, loans, or viral "freebie/rule-change" forwards to extract money or data.
 
 ## 3. Red flags to look for
-- TODO: Urgency/threats, "act now", secrecy.
-- TODO: Requests for UPI PIN/OTP/password/CVV/card/account details (legitimate parties never ask).
-- TODO: Unknown links/shortened URLs, mismatched sender, unofficial handles/numbers.
-- TODO: "Approve collect request to receive money" (receiving money never needs PIN/approval).
-- TODO: Too-good-to-be-true offers, requests to install apps or share screen.
+- Requests to enter a UPI PIN, OTP, password, CVV, or card/account details to receive money or get help.
+- Unexpected collect requests or QR codes presented as a way to receive funds.
+- Artificial urgency, threats of account/SIM blocking, or pressure to act immediately.
+- Unknown or shortened links, mismatched payee names/UPI IDs, or unverified phone numbers.
+- Requests to install unknown apps, APKs, or screen-sharing tools.
 
 ## 4. Safety rules (do / don't)
-- TODO: Never share UPI PIN/OTP/password/card/bank details with anyone.
-- TODO: Verify via official app/website; don't call numbers from random messages.
-- TODO: Do not click unknown links or install unknown APKs; don't allow remote access.
-- TODO: For UPI: receiving money does not require entering PIN or approving a collect request.
+- Never share your UPI PIN, OTP, CVV, or passwords with anyone, including people claiming to be from a bank or support team.
+- Remember that receiving an incoming UPI transfer does not require entering a UPI PIN or approving a collect/payment request.
+- Verify details independently inside your official banking or UPI app, and check the payee name and UPI ID before paying.
+- Do not click unsolicited links, install unverified apps/screen-sharing tools, or rely on random helpline numbers found in messages or unverified ads.
 
 ## 5. What to do after fraud / if money is lost
-- TODO: FIRST: Call 1930 (national cybercrime helpline) immediately.
-- TODO: Report at https://cybercrime.gov.in (keep transaction details/screenshots).
-- TODO: Contact your bank/payment provider immediately via official channels; raise dispute in UPI app.
-- TODO: Preserve evidence (messages, numbers, UPI IDs, transaction IDs, screenshots).
+- Call **1930** (National Cyber Crime Helpline) immediately so authorities and banks can try to freeze the funds quickly.
+- File a complaint on the National Cyber Crime Reporting Portal (**https://cybercrime.gov.in/**).
+- Contact your bank or UPI app's official support/dispute channel immediately to block compromised cards, UPI IDs, or digital channels and raise a dispute.
+- Preserve evidence including screenshots, transaction/UTR IDs, dates and amounts, phone numbers, UPI IDs, and messages.
 
 ## 6. How to report (official channels)
-- TODO: 1930 — National Cyber Crime Helpline (confirm current details from official source).
-- TODO: https://cybercrime.gov.in — National Cyber Crime Reporting Portal.
-- TODO: Bank / UPI app grievance & dispute mechanism (NPCI/PSP/bank official channels).
-- TODO: Local police/cyber cell as applicable.
+- **1930** — National Cyber Crime Helpline for reporting financial cyber fraud.
+- **https://cybercrime.gov.in/** — National Cyber Crime Reporting Portal.
+- Official bank / UPI app grievance and dispute channels (and local police / cyber cell as needed).
 
 ## 7. FAQs
-- TODO: "I got a collect request to receive money — should I approve?" (No.)
-- TODO: "Someone asked for my OTP/PIN to send me money — is it real?" (No.)
-- TODO: "Can you verify this link/number/account is safe?" (Bot cannot verify live; give red flags + official steps.)
-- TODO: "I saw news that UPI will start charging / I won a prize — is it true?" (Bot cannot verify live news; check official sources.)
-
-## 8. Sources (cite official references here)
-<!-- Add only official/authoritative sources you actually used. Example placeholders: -->
-- [ ] NPCI (UPI safety / FAQs): https://www.npci.org.in/  (TODO: add exact page links used)
-- [ ] RBI (consumer awareness / fraud alerts): https://www.rbi.org.in/ (TODO: add exact page links used)
-- [ ] National Cyber Crime Reporting Portal: https://cybercrime.gov.in/
-- [ ] National Cyber Crime Helpline: 1930
-- [ ] (Add any other official source you used, with URL and date accessed)
+- **"I got a collect request to receive money — should I approve?"** No. Decline unexpected collect requests; receiving money does not require your approval or UPI PIN.
+- **"Someone asked for my OTP or UPI PIN to send me money — is it real?"** No. Incoming transfers do not require your PIN, and PINs/OTPs should never be shared.
+- **"Can you check if this link, number, or account is safe?"** No. This bot cannot verify live links, phone numbers, or accounts—check official apps

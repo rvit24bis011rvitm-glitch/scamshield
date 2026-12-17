@@ -172,17 +172,71 @@ def explain_why(atom: Atom, proof_log: dict[Atom, tuple[str, list[Atom]]]) -> st
     return f"'{atom}' was inferred by {rule_name} from: {premise_str}."
 
 
-if __name__ == "__main__":
-    all_facts, log = forward_chain(INITIAL_FACTS, RULES)
-    print("Derived facts for msg1:")
-    for f in sorted(all_facts, key=str):
-        if "msg1" in f:
-            print(" ", f)
-            if f in log:
-                print("   ->", explain_why(f, log))
+def format_proof(proof: dict[str, Any], indent: int = 0) -> str:
+    """Render a backward_chain proof dictionary as an indented tree string."""
+    pad = "  " * indent
+    goal = proof["goal"]
+    if proof["method"] == "fact":
+        line = f"{pad}- FACT {goal} [bindings={proof['bindings']}]"
+    else:
+        line = (
+            f"{pad}- RULE {proof['rule']} -> {goal} "
+            f"[bindings={proof['bindings']}]"
+        )
+    children = [format_proof(sub, indent + 1) for sub in proof.get("subproofs", [])]
+    return "\n".join([line, *children])
 
-    target = ("critical_scam_do_not_pay_or_click", "msg1")
-    bc_proofs = backward_chain(target, INITIAL_FACTS, RULES)
-    print(f"\nBackward chain proofs for {target}: {len(bc_proofs)}")
-    for p in bc_proofs:
-        print(" ", p)
+
+def why_chain(
+    target: Atom,
+    proof_log: dict[Atom, tuple[str, list[Atom]]],
+    initial_facts: set[Atom],
+    seen: set[Atom] | None = None,
+) -> list[str]:
+    """Recursively collect step-by-step 'Why?' lines down to initial facts."""
+    if seen is None:
+        seen = set()
+    if target in seen:
+        return []
+    seen.add(target)
+
+    if target in initial_facts:
+        return [f"Given fact: {target}"]
+    if target not in proof_log:
+        return [f"Not derived from initial facts: {target}"]
+
+    rule_name, premises = proof_log[target]
+    lines = [
+        f"{target} because {rule_name} applies to: {', '.join(str(p) for p in premises)}"
+    ]
+    for prem in premises:
+        lines.extend(why_chain(prem, proof_log, initial_facts, seen))
+    return lines
+
+
+if __name__ == "__main__":
+    test_facts: set[Atom] = set(INITIAL_FACTS) | {
+        ("claims_bank_or_authority", "msg2"),
+        ("threatens_account_block", "msg2"),
+    }
+    derived, log = forward_chain(test_facts, RULES)
+
+    print("=== WHY TRACE (msg1) ===")
+    for step in why_chain(
+        ("critical_scam_do_not_pay_or_click", "msg1"), log, test_facts
+    ):
+        print(" ", step)
+
+    queries: list[Atom] = [
+        ("critical_scam_do_not_pay_or_click", "msg1"),
+        ("impersonation_scam", "msg2"),
+        ("urgent_1930_and_bank_action", "msg1"),
+    ]
+
+    print("\n=== BACKWARD CHAINING QUERIES ===")
+    for q in queries:
+        proofs = backward_chain(q, test_facts, RULES)
+        verdict = "YES" if proofs else "NO"
+        print(f"Query {q} -> {verdict} ({len(proofs)} proof(s))")
+        for pr in proofs:
+            print(format_proof(pr, indent=1))
