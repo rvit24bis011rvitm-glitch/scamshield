@@ -1,3 +1,25 @@
+"""Knowledge base for ScamShield India (Phase 2)."""
+
+from dataclasses import dataclass
+from typing import Any
+
+Atom = tuple[Any, ...]
+
+
+@dataclass(frozen=True)
+class Rule:
+    name: str
+    head: Atom
+    body: list[Atom]
+
+
+# Sample facts for testing (update or expand as needed)
+INITIAL_FACTS: set[Atom] = {
+    ("asks_pin_or_qr_to_receive", "msg1"),
+    ("creates_urgency_or_reward", "msg1"),
+    ("has_link_or_app_or_screen_ask", "msg1"),
+}
+
 RULES: list[Rule] = [
     Rule(
         name="R1",
