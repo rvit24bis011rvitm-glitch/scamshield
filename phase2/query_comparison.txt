@@ -1,79 +1,61 @@
-﻿=== q1_greeting: namaste ===
+﻿=== q1_greeting [greeting]: namaste ===
 Hello! Share a suspicious message to check it with ScamShield's logic engine, or ask how to report fraud.
 
-=== q2_upi_link: Click http://fake.link and enter UPI PIN to get cashback urgently ===
+=== q2_upi_link [check_message]: Click http://fake.link and enter UPI PIN to get cashback urgently ===
 Intent: check_message
-Goal ('critical_scam_do_not_pay_or_click', 'q_sess') -> YES (1 proof(s))
+Goal ('critical_scam_do_not_pay_or_click', 'q_q2_upi_link') -> YES (1 proof(s))
 Why? explanation:
-  - ('critical_scam_do_not_pay_or_click', 'q_sess') because R4 applies to: ('high_risk_upi_scam', 'q_sess'), ('phishing_or_remote_access_risk', 'q_sess')
-  - ('high_risk_upi_scam', 'q_sess') because R2 applies to: ('pin_for_credit_trap', 'q_sess'), ('creates_urgency_or_reward', 'q_sess')
-  - ('pin_for_credit_trap', 'q_sess') because R1 applies to: ('asks_pin_or_qr_to_receive', 'q_sess')
-  - Given fact: ('asks_pin_or_qr_to_receive', 'q_sess')
-  - Given fact: ('creates_urgency_or_reward', 'q_sess')
-  - ('phishing_or_remote_access_risk', 'q_sess') because R3 applies to: ('has_link_or_app_or_screen_ask', 'q_sess')
-  - Given fact: ('has_link_or_app_or_screen_ask', 'q_sess')
-Follow-up: Goal ('urgent_1930_and_bank_action', 'q_sess') is currently NO (0 proofs). Did you lose money or share a PIN/OTP/secret? (You can also type 'why'.)
+  - ('critical_scam_do_not_pay_or_click', 'q_q2_upi_link') because R4 applies to: ('high_risk_upi_scam', 'q_q2_upi_link'), ('phishing_or_remote_access_risk', 'q_q2_upi_link')
+  - ('high_risk_upi_scam', 'q_q2_upi_link') because R2 applies to: ('pin_for_credit_trap', 'q_q2_upi_link'), ('creates_urgency_or_reward', 'q_q2_upi_link')
+  - ('pin_for_credit_trap', 'q_q2_upi_link') because R1 applies to: ('asks_pin_or_qr_to_receive', 'q_q2_upi_link')
+  - Given fact: ('asks_pin_or_qr_to_receive', 'q_q2_upi_link')
+  - Given fact: ('creates_urgency_or_reward', 'q_q2_upi_link')
+  - ('phishing_or_remote_access_risk', 'q_q2_upi_link') because R3 applies to: ('has_link_or_app_or_screen_ask', 'q_q2_upi_link')
+  - Given fact: ('has_link_or_app_or_screen_ask', 'q_q2_upi_link')
+Follow-up: Goal ('urgent_1930_and_bank_action', 'q_q2_upi_link') is currently NO (0 proofs). Did you lose money or share a PIN/OTP/secret? (You can also type 'why'.)
 
-=== q3_impersonation: SBI KYC team: your bank account will be blocked today, verify now ===
+=== q3_impersonation [check_message]: SBI KYC team: your bank account will be blocked today, verify now ===
 Intent: check_message
-Goal ('impersonation_scam', 'q_sess') -> YES (1 proof(s))
+Goal ('impersonation_scam', 'q_q3_impersonation') -> YES (1 proof(s))
 Why? explanation:
-  - ('impersonation_scam', 'q_sess') because R8 applies to: ('claims_bank_or_authority', 'q_sess'), ('threatens_account_block', 'q_sess')
-  - Given fact: ('claims_bank_or_authority', 'q_sess')
-  - Given fact: ('threatens_account_block', 'q_sess')
-Follow-up: Goal ('urgent_1930_and_bank_action', 'q_sess') is currently NO (0 proofs). Did you lose money or share a PIN/OTP/secret? (You can also type 'why'.)
+  - ('impersonation_scam', 'q_q3_impersonation') because R8 applies to: ('claims_bank_or_authority', 'q_q3_impersonation'), ('threatens_account_block', 'q_q3_impersonation')
+  - Given fact: ('claims_bank_or_authority', 'q_q3_impersonation')
+  - Given fact: ('threatens_account_block', 'q_q3_impersonation')
+Follow-up: Goal ('urgent_1930_and_bank_action', 'q_q3_impersonation') is currently NO (0 proofs). Did you lose money or share a PIN/OTP/secret? (You can also type 'why'.)
 
-=== q4_apk_remote: Install this apk file and share AnyDesk code to unlock refund ===
+=== q4_apk_remote [unknown]: Install this apk file and share AnyDesk code to unlock refund ===
 Intent: unknown
-Goal ('impersonation_scam', 'q_sess') -> YES (1 proof(s))
-Why? explanation:
-  - ('impersonation_scam', 'q_sess') because R8 applies to: ('claims_bank_or_authority', 'q_sess'), ('threatens_account_block', 'q_sess')
-  - Given fact: ('claims_bank_or_authority', 'q_sess')
-  - Given fact: ('threatens_account_block', 'q_sess')
-Follow-up: Goal ('urgent_1930_and_bank_action', 'q_sess') is currently NO (0 proofs). Did you lose money or share a PIN/OTP/secret? (You can also type 'why'.)
+Goal ('critical_scam_do_not_pay_or_click', 'q_q4_apk_remote') -> NO (0 proof(s))
+Follow-up: Goal ('urgent_1930_and_bank_action', 'q_q4_apk_remote') is currently NO (0 proofs). Did you lose money or share a PIN/OTP/secret? (You can also type 'why'.)
 
-=== q5_money_lost: I lost money and shared my otp ===
+=== q5_money_lost [money_lost]: I lost money and shared my otp ===
 Intent: money_lost
-Goal ('impersonation_scam', 'q_sess') -> YES (1 proof(s))
+Goal ('urgent_1930_and_bank_action', 'q_q5_money_lost') -> YES (1 proof(s))
 Why? explanation:
-  - ('impersonation_scam', 'q_sess') because R8 applies to: ('claims_bank_or_authority', 'q_sess'), ('threatens_account_block', 'q_sess')
-  - Given fact: ('claims_bank_or_authority', 'q_sess')
-  - Given fact: ('threatens_account_block', 'q_sess')
-Post-fraud goal ('urgent_1930_and_bank_action', 'q_sess') -> YES: Call 1930 and alert your bank immediately.
+  - ('urgent_1930_and_bank_action', 'q_q5_money_lost') because R5 applies to: ('money_lost_or_secret_shared', 'q_q5_money_lost')
+  - Given fact: ('money_lost_or_secret_shared', 'q_q5_money_lost')
+Post-fraud goal ('urgent_1930_and_bank_action', 'q_q5_money_lost') -> YES: Call 1930 and alert your bank immediately.
 
-=== q6_why: why ===
+=== q6_why [why]: why ===
 Why trace:
-  - ('impersonation_scam', 'q_sess') because R8 applies to: ('claims_bank_or_authority', 'q_sess'), ('threatens_account_block', 'q_sess')
-  - Given fact: ('claims_bank_or_authority', 'q_sess')
-  - Given fact: ('threatens_account_block', 'q_sess')
+  - ('urgent_1930_and_bank_action', 'q_q6_why') because R5 applies to: ('money_lost_or_secret_shared', 'q_q6_why')
+  - Given fact: ('money_lost_or_secret_shared', 'q_q6_why')
 
-=== q7_report: How do I report to 1930 helpline? ===
+=== q7_report [report_scam]: How do I report to 1930 helpline? ===
 To report fraud in India, call helpline 1930 immediately, file on cybercrime.gov.in, and contact your bank to freeze/dispute the transaction.
 
-=== q8_explain: What is phishing fraud? ===
+=== q8_explain [explain_scam]: What is phishing fraud? ===
 Intent: explain_scam
-Goal ('impersonation_scam', 'q_sess') -> YES (1 proof(s))
-Why? explanation:
-  - ('impersonation_scam', 'q_sess') because R8 applies to: ('claims_bank_or_authority', 'q_sess'), ('threatens_account_block', 'q_sess')
-  - Given fact: ('claims_bank_or_authority', 'q_sess')
-  - Given fact: ('threatens_account_block', 'q_sess')
-Post-fraud goal ('urgent_1930_and_bank_action', 'q_sess') -> YES: Call 1930 and alert your bank immediately.
+Goal ('critical_scam_do_not_pay_or_click', 'q_q8_explain') -> NO (0 proof(s))
+Post-fraud goal ('urgent_1930_and_bank_action', 'q_q8_explain') -> YES: Call 1930 and alert your bank immediately.
 
-=== q9_out_of_scope: Who won yesterday's cricket match? ===
+=== q9_out_of_scope [check_message]: Who won yesterday's cricket match? ===
 Intent: check_message
-Goal ('impersonation_scam', 'q_sess') -> YES (1 proof(s))
-Why? explanation:
-  - ('impersonation_scam', 'q_sess') because R8 applies to: ('claims_bank_or_authority', 'q_sess'), ('threatens_account_block', 'q_sess')
-  - Given fact: ('claims_bank_or_authority', 'q_sess')
-  - Given fact: ('threatens_account_block', 'q_sess')
-Post-fraud goal ('urgent_1930_and_bank_action', 'q_sess') -> YES: Call 1930 and alert your bank immediately.
+Goal ('critical_scam_do_not_pay_or_click', 'q_q9_out_of_scope') -> NO (0 proof(s))
+Post-fraud goal ('urgent_1930_and_bank_action', 'q_q9_out_of_scope') -> YES: Call 1930 and alert your bank immediately.
 
-=== q10_unknown: Need help checking a weird voice note ===
+=== q10_unknown [unknown]: Need help checking a weird voice note ===
 Intent: unknown
-Goal ('impersonation_scam', 'q_sess') -> YES (1 proof(s))
-Why? explanation:
-  - ('impersonation_scam', 'q_sess') because R8 applies to: ('claims_bank_or_authority', 'q_sess'), ('threatens_account_block', 'q_sess')
-  - Given fact: ('claims_bank_or_authority', 'q_sess')
-  - Given fact: ('threatens_account_block', 'q_sess')
-Post-fraud goal ('urgent_1930_and_bank_action', 'q_sess') -> YES: Call 1930 and alert your bank immediately.
+Goal ('critical_scam_do_not_pay_or_click', 'q_q10_unknown') -> NO (0 proof(s))
+Post-fraud goal ('urgent_1930_and_bank_action', 'q_q10_unknown') -> YES: Call 1930 and alert your bank immediately.
 
