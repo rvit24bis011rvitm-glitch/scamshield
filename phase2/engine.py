@@ -240,3 +240,97 @@ if __name__ == "__main__":
         print(f"Query {q} -> {verdict} ({len(proofs)} proof(s))")
         for pr in proofs:
             print(format_proof(pr, indent=1))
+
+
+def text_to_facts(message: str, msg_id: str = "msg_user") -> set[Atom]:
+    """Extract candidate FOL facts for msg_id from user text."""
+    low = message.lower()
+    facts: set[Atom] = set()
+
+    if any(k in low for k in ("upi pin", "pin to receive", "qr", "collect")):
+        facts.add(("asks_pin_or_qr_to_receive", msg_id))
+    if any(k in low for k in ("urgent", "immediately", "within", "reward", "cashback", "lottery", "won")):
+        facts.add(("creates_urgency_or_reward", msg_id))
+    if "http://" in low or "https://" in low or any(k in low for k in ("link", "click", "apk", "anydesk", "teamviewer", "screen")):
+        facts.add(("has_link_or_app_or_screen_ask", msg_id))
+    if any(k in low for k in ("bank", "rbi", "police", "cyber", "kyc", "authority")):
+        facts.add(("claims_bank_or_authority", msg_id))
+    if any(k in low for k in ("block", "blocked", "suspend", "suspended", "freeze")):
+        facts.add(("threatens_account_block", msg_id))
+    if any(k in low for k in ("lost money", "debited", "sent money", "paid", "shared pin", "shared otp", "otp")):
+        facts.add(("money_lost_or_secret_shared", msg_id))
+
+    return facts
+
+
+def respond_to_message(
+    message: str,
+    facts: set[Atom] | None = None,
+    msg_id: str = "msg_user",
+    last_goal: Atom = ("critical_scam_do_not_pay_or_click", "msg_user"),
+) -> tuple[str, set[Atom], Atom]:
+    """Connect detect_intent() with forward/backward chaining, 'Why?', and follow-ups."""
+    from phase2.intents import detect_intent
+
+    current_facts = set(INITIAL_FACTS) if facts is None else set(facts)
+    intent = detect_intent(message)
+    active_goal: Atom = (last_goal[0], msg_id)
+
+    if intent == "greeting":
+        return (
+            "Hello! Share a suspicious message to check it with ScamShield's logic engine, or ask how to report fraud.",
+            current_facts,
+            active_goal,
+        )
+
+    if intent == "out_of_scope":
+        return (
+            "Out of scope: I only assist with scam checks, safety guidance, and cybercrime reporting (1930 in India).",
+            current_facts,
+            active_goal,
+        )
+
+    if intent == "report_scam":
+        return (
+            "To report fraud in India, call helpline 1930 immediately, file on cybercrime.gov.in, and contact your bank to freeze/dispute the transaction.",
+            current_facts,
+            active_goal,
+        )
+
+    if intent == "money_lost":
+        current_facts.add(("money_lost_or_secret_shared", msg_id))
+        active_goal = ("urgent_1930_and_bank_action", msg_id)
+
+    current_facts |= text_to_facts(message, msg_id=msg_id)
+    derived, log = forward_chain(current_facts, RULES)
+
+    if intent == "why":
+        steps = why_chain(active_goal, log, current_facts)
+        return ("Why trace:\n" + "\n".join(f"  - {s}" for s in steps)), current_facts, active_goal
+
+    if ("claims_bank_or_authority", msg_id) in current_facts and ("threatens_account_block", msg_id) in current_facts:
+        active_goal = ("impersonation_scam", msg_id)
+    elif intent != "money_lost":
+        active_goal = ("critical_scam_do_not_pay_or_click", msg_id)
+
+    proofs = backward_chain(active_goal, current_facts, RULES)
+    verdict = "YES" if proofs else "NO"
+    out: list[str] = [
+        f"Intent: {intent}",
+        f"Goal {active_goal} -> {verdict} ({len(proofs)} proof(s))",
+    ]
+    if proofs:
+        out.append("Why? explanation:")
+        for step in why_chain(active_goal, log, current_facts):
+            out.append(f"  - {step}")
+
+    post_goal: Atom = ("urgent_1930_and_bank_action", msg_id)
+    post_proofs = backward_chain(post_goal, current_facts, RULES)
+    if not post_proofs and ("money_lost_or_secret_shared", msg_id) not in current_facts:
+        out.append(
+            f"Follow-up: Goal {post_goal} is currently NO (0 proofs). Did you lose money or share a PIN/OTP/secret? (You can also type 'why'.)"
+        )
+    elif post_proofs:
+        out.append(f"Post-fraud goal {post_goal} -> YES: Call 1930 and alert your bank immediately.")
+
+    return "\n".join(out), current_facts, active_goal
