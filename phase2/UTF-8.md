@@ -1,0 +1,78 @@
+# ScamShield India — Phase 2 Proof Trees
+
+## Proof Tree 1 (`YES` — Multi-Step Critical Scam Chain on `msg1`)
+- **Goal:** `('critical_scam_do_not_pay_or_click', 'msg1')`
+- **Verdict:** `YES` (1 proof, substitution `{'?m': 'msg1'}`)
+- **Forward Chain / "Why?" Trace:**
+  1. Given fact: `('asks_pin_or_qr_to_receive', 'msg1')`
+  2. `('pin_for_credit_trap', 'msg1')` inferred by **R1** from `('asks_pin_or_qr_to_receive', 'msg1')`
+  3. Given fact: `('creates_urgency_or_reward', 'msg1')`
+  4. `('high_risk_upi_scam', 'msg1')` inferred by **R2** from `('pin_for_credit_trap', 'msg1')`, `('creates_urgency_or_reward', 'msg1')`
+  5. Given fact: `('has_link_or_app_or_screen_ask', 'msg1')`
+  6. `('phishing_or_remote_access_risk', 'msg1')` inferred by **R3** from `('has_link_or_app_or_screen_ask', 'msg1')`
+  7. `('critical_scam_do_not_pay_or_click', 'msg1')` inferred by **R4** from `('high_risk_upi_scam', 'msg1')`, `('phishing_or_remote_access_risk', 'msg1')`
+
+- **Backward Chain Proof Tree:**
+```text
+- RULE R4 -> ('critical_scam_do_not_pay_or_click', 'msg1') [bindings={'?m': 'msg1'}]
+  - RULE R2 -> ('high_risk_upi_scam', 'msg1') [bindings={'?m': 'msg1'}]
+    - RULE R1 -> ('pin_for_credit_trap', 'msg1') [bindings={'?m': 'msg1'}]
+      - FACT ('asks_pin_or_qr_to_receive', 'msg1') [bindings={'?m': 'msg1'}]
+    - FACT ('creates_urgency_or_reward', 'msg1') [bindings={'?m': 'msg1'}]
+  - RULE R3 -> ('phishing_or_remote_access_risk', 'msg1') [bindings={'?m': 'msg1'}]
+    - FACT ('has_link_or_app_or_screen_ask', 'msg1') [bindings={'?m': 'msg1'}]
+```
+
+- **Resolution Proof (Clausal Form & Refutation):**
+  - **R1** (`asks_pin_or_qr_to_receive(?m) => pin_for_credit_trap(?m)`): `¬asks_pin_or_qr_to_receive(?m) ∨ pin_for_credit_trap(?m)`
+  - **R2** (`pin_for_credit_trap(?m) ∧ creates_urgency_or_reward(?m) => high_risk_upi_scam(?m)`): `¬pin_for_credit_trap(?m) ∨ ¬creates_urgency_or_reward(?m) ∨ high_risk_upi_scam(?m)`
+  - **R3** (`has_link_or_app_or_screen_ask(?m) => phishing_or_remote_access_risk(?m)`): `¬has_link_or_app_or_screen_ask(?m) ∨ phishing_or_remote_access_risk(?m)`
+  - **R4** (`high_risk_upi_scam(?m) ∧ phishing_or_remote_access_risk(?m) => critical_scam_do_not_pay_or_click(?m)`): `¬high_risk_upi_scam(?m) ∨ ¬phishing_or_remote_access_risk(?m) ∨ critical_scam_do_not_pay_or_click(?m)`
+  - Add negated goal `¬critical_scam_do_not_pay_or_click(msg1)` and resolve back with **R4**, **R2**, **R1**, **R3**, and the given facts (`asks_pin_or_qr_to_receive(msg1)`, `creates_urgency_or_reward(msg1)`, `has_link_or_app_or_screen_ask(msg1)`) until reaching the empty clause `□` (`YES` / 1 proof).
+
+---
+
+## Proof Tree 2 (`YES` — Impersonation Scam on `msg2`)
+- **Goal:** `('impersonation_scam', 'msg2')`
+- **Verdict:** `YES` (1 proof, substitution `{'?m': 'msg2'}`)
+- **Forward Chain / "Why?" Trace:**
+  1. Given fact: `('claims_bank_or_authority', 'msg2')`
+  2. Given fact: `('threatens_account_block', 'msg2')`
+  3. `('impersonation_scam', 'msg2')` inferred by **R8** from `('claims_bank_or_authority', 'msg2')` and `('threatens_account_block', 'msg2')`
+
+- **Backward Chain Proof Tree:**
+```text
+- RULE R8 -> ('impersonation_scam', 'msg2') [bindings={'?m': 'msg2'}]
+  - FACT ('claims_bank_or_authority', 'msg2') [bindings={'?m': 'msg2'}]
+  - FACT ('threatens_account_block', 'msg2') [bindings={'?m': 'msg2'}]
+```
+
+- **Resolution Proof (Clausal Form & Refutation):**
+  - Rule **R8** (`claims_bank_or_authority(?m) ∧ threatens_account_block(?m) => impersonation_scam(?m)`): `¬claims_bank_or_authority(?m) ∨ ¬threatens_account_block(?m) ∨ impersonation_scam(?m)`
+  - Negated goal: `¬impersonation_scam(msg2)`
+  - Resolve with **R8** (`?m = msg2`): `¬claims_bank_or_authority(msg2) ∨ ¬threatens_account_block(msg2)`
+  - Resolve with facts `claims_bank_or_authority(msg2)` and `threatens_account_block(msg2)` -> `□` (empty clause, `YES` / 1 proof).
+
+---
+
+## Proof Tree 3 (`NO` — Unproven Post-Fraud Goal on `msg1`)
+- **Goal:** `('urgent_1930_and_bank_action', 'msg1')`
+- **Verdict:** `NO` (0 proofs)
+- **Forward Chain / "Why?" Trace:**
+  - Starting from the given facts for `msg1` (`asks_pin_or_qr_to_receive`, `creates_urgency_or_reward`, `has_link_or_app_or_screen_ask`), forward chaining derives `pin_for_credit_trap` (**R1**), `high_risk_upi_scam` (**R2**), `phishing_or_remote_access_risk` (**R3**), and `critical_scam_do_not_pay_or_click` (**R4**).
+  - `('urgent_1930_and_bank_action', 'msg1')` is **not** derived because no rule's premises are satisfied to infer its required subgoal `('money_lost_or_secret_shared', 'msg1')`.
+
+- **Backward Chain Proof Tree:**
+```text
+- GOAL ('urgent_1930_and_bank_action', 'msg1') [FAILED — 0 proofs]
+  - RULE R5 -> requires subgoal ('money_lost_or_secret_shared', 'msg1') [bindings={'?m': 'msg1'}]
+    - FACT ('money_lost_or_secret_shared', 'msg1') [NOT FOUND]
+    - RULES deriving ('money_lost_or_secret_shared', '?m') [NONE IN KB]
+```
+
+- **Resolution Proof (Clausal Form & Stuck Point):**
+  - Rule **R5** (`money_lost_or_secret_shared(?m) => urgent_1930_and_bank_action(?m)`): `¬money_lost_or_secret_shared(?m) ∨ urgent_1930_and_bank_action(?m)`
+  - Negated goal: `¬urgent_1930_and_bank_action(msg1)`
+  - Resolve with **R5** (`?m = msg1`): `¬money_lost_or_secret_shared(msg1)`
+  - **Where Resolution Gets Stuck:** To reach the empty clause `□`, we need `money_lost_or_secret_shared(msg1)` to resolve away `¬money_lost_or_secret_shared(msg1)`. Because neither the facts nor any rule head in the KB derives `money_lost_or_secret_shared(msg1)`, resolution stops here (`NO` / 0 proofs).
+  - Therefore backward_chain returns [] (0 proofs), and forward_chain does not derive it.
